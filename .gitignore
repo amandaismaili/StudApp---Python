@@ -7,3 +7,6 @@ fastapi-env/
 
 # cd "C:\Users\User\Projects\studapp"
 # uv run uvicorn main:app --reload
+
+
+
