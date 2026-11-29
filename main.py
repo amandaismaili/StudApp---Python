@@ -3,13 +3,10 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from typing import Annotated
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
-from sqlalchemy.orm import selectinload
 from contextlib import asynccontextmanager
 
 from routers import users, section
 from database import engine, get_db
-import models
 
 
 @asynccontextmanager
