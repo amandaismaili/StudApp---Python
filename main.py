@@ -29,11 +29,9 @@ app.include_router(section.router, prefix="/section")
 
 @app.get("/")
 async def home(request: Request, db: Annotated[AsyncSession, Depends(get_db)]):
-    result = await db.execute(
-        select(models.Question).options(
-            selectinload(models.Question.author),
-            selectinload(models.Question.replies).selectinload(models.Reply.author)
-        )
-    )
-    questions = result.scalars().all()
-    return templates.TemplateResponse(request, "index.html", {"posts": questions})
+    return templates.TemplateResponse(request, "index.html")
+
+
+@app.get("/login", include_in_schema=False)
+async def login_page(request: Request):
+    return templates.TemplateResponse(request, "login.html")
