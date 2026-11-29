@@ -10,7 +10,7 @@
     {% endif %}
 
     <meta name="description" content = "Student App">
-    <meta name = "author" content = "Amanda Ismaili"> 
+    <meta name = "author" content = "Amanda Ismaili">  <a
 
     <meta property="og:title" content = "StudApp">
     <meta property="og:type" content = "website">  
@@ -40,8 +40,8 @@
                         <a class="nav-link active" aria-current="page" href="{{ url_for('home') }}">Home</a>
                     </div>
                     <div class="navbar-nav">
-                        <a class="btn btn-outline-light mb-2 mb-md-0" href="#">Login</a>
-                        <a class="btn btn-light mb-2 mb-md-0" href="#">Register</a>
+                        <a class="btn btn-outline-light mb-2 mb-md-0" href="{{ url_for('login_page')}}">Login</a>
+                        <a class="btn btn-light mb-2 mb-md-0" href="{{ url_for('register_paget ')}}">Register</a>
                         <div class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" role="button" id="bd-theme"
                                data-bs-toggle="dropdown" aria-expanded="false">
