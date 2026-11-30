@@ -1,5 +1,10 @@
 {% extends "layout.html" %}
 {% block content %}
+  <form id="question-form" class="content-section py-3 px-4 mb-4">
+    <input id="q-title" class="form-control mb-2" placeholder="Title (at least 10 characters)" required minlength="10">
+    <textarea id="q-text" class="form-control mb-3" placeholder="Description" required></textarea>
+    <button class="btn btn-primary" type="submit">Post</button>
+  </form>
   <div id="feed"></div>
   <script src="{{ url_for('static', path='feed.js') }}"></script>
 {% endblock content %}
