@@ -38,3 +38,40 @@ async function loadFeed () {
 }
 
 loadFeed();
+
+async function makeQuestion() {
+    const form = document.querySelector("#question-form");
+
+    form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const token = localStorage.getItem("token");
+            if (!token) {
+                window.location.href = "/login";
+                return;
+            }
+
+            const title = document.getElementById("q-title").value;
+            const text = document.getElementById("q-text").value;
+
+            const response = await fetch("/section/questions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer: ${token}` 
+                },
+                body: json.stringify({"title": title, "text": text})
+            });
+
+            if (response.status === 401) {
+                window.location.href = "/login";
+                return;
+            }
+
+            if(!response){
+                alert("Couldn't post the question. Make sure the title contains at least 10 characters.");
+                return;
+            }
+
+            window.location.reload();
+        });
+}
