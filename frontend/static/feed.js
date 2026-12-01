@@ -57,9 +57,9 @@ async function makeQuestion() {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": `Bearer: ${token}` 
+                    "Authorization": `Bearer ${token}` 
                 },
-                body: json.stringify({"title": title, "text": text})
+                body: JSON.stringify({"title": title, "text": text})
             });
 
             if (response.status === 401) {
@@ -67,7 +67,7 @@ async function makeQuestion() {
                 return;
             }
 
-            if(!response){
+            if(!response.ok){
                 alert("Couldn't post the question. Make sure the title contains at least 10 characters.");
                 return;
             }
@@ -75,3 +75,5 @@ async function makeQuestion() {
             window.location.reload();
         });
 }
+
+makeQuestion();
