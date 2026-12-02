@@ -1,16 +1,16 @@
-{ % extends "layout.html % }
+{% extends "layout.html %}
 {% block content %}
   <form id="register-form" class="content-section py-3 px-4 mb-4">
     <h2>Register</h2>
     <input id="username" class="form-control mb-2" placeholder="username" required>
-    <input id="email" class="form-control mb-2" placeholder="email" required>
+    <input id="email" type="email" class="form-control mb-2" placeholder="email" required>
     <input id="name" class="form-control mb-2" placeholder="name" required>
-    <input id="surname" class="form-control mb-2" placeholder="surname">
-    <input id="university" class="form-control mb-2" placeholder="university">
-    <input id="degree" class="form-control mb-2" placeholder="degree">
-    <input id="level" class="form-control mb-2" placeholder="level (ba, ma etc)">
-    <input id="year" class="form-control mb-2" placeholder="year">
-    <input id="password" class="form-control mb-2" placeholder="password" required>
+    <input id="surname" class="form-control mb-2" placeholder="surname" required>
+    <input id="university" class="form-control mb-2" placeholder="university" required>
+    <input id="degree" class="form-control mb-2" placeholder="degree" required>
+    <input id="level" class="form-control mb-2" placeholder="level (ba, ma etc)" required>
+    <input id="year" type="number" class="form-control mb-2" placeholder="year" required>
+    <input id="password" type="password" class="form-control mb-2" placeholder="password" required minlength="8">
     <button class="btn btn-primary" type="submit">Register</button>
   </form>
   <script src="{{ url_for('static', path='register.js')}}"></script>
