@@ -1,4 +1,4 @@
-const form = document.querySelector("#register-form")
+const form = document.querySelector("#register-form");
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -12,14 +12,14 @@ form.addEventListener("submit", async (event) => {
         degree: document.getElementById("degree").value,
         level: document.getElementById("level").value,
         year: Number(document.getElementById("year").value),
-        pw: document.getElementById("password").value
+        password: document.getElementById("password").value
     };
     
     const response = await fetch("/user/register", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(body)
-    })
+    });
 
     if(response.status == 400){
         const answ = await response.json();
