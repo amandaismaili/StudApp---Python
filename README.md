@@ -1,4 +1,6 @@
 # StudApp
+![Tests](https://github.com/amandaismaili/StudApp---Python/actions/workflows/tests.yml/badge.svg)
+
 - **Live app:** https://studapp-python.onrender.com
 - **API docs:** https://studapp-python.onrender.com/docs
 
@@ -108,6 +110,7 @@ Full interactive docs at `/docs` once running.
 - [x] 35 passing tests
 - [x] Deployment
 - [x] Frontend
+- [x] CI: tests run on every push
 
 ## License
 
